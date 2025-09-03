@@ -75,6 +75,18 @@ export default function Header() {
             Categories
           </a>
           <a
+            href="/maps"
+            className="text-white hover:text-gray-200 transition-colors text-sm font-bold px-4 py-2 rounded-md bg-[#A60000] border border-white/20 shadow-sm"
+          >
+            MAPS
+          </a>
+          <a
+            href="/new-projects"
+            className="text-white hover:text-gray-200 transition-colors text-sm font-bold px-4 py-2 rounded-md bg-[#A60000] border border-white/20 shadow-sm"
+          >
+            NEW PROJECTS
+          </a>
+          <a
             href="/post-property"
             className="text-white hover:text-red-200 font-medium"
           >
@@ -98,6 +110,18 @@ export default function Header() {
               className="text-white hover:text-red-200 font-medium py-2"
             >
               Categories
+            </a>
+            <a
+              href="/maps"
+              className="text-white hover:text-gray-200 font-bold py-2 px-3 rounded bg-[#950000] border border-white/20"
+            >
+              MAPS
+            </a>
+            <a
+              href="/new-projects"
+              className="text-white hover:text-gray-200 font-bold py-2 px-3 rounded bg-[#950000] border border-white/20"
+            >
+              NEW PROJECTS
             </a>
             <a
               href="/post-property"

@@ -1,8 +1,8 @@
 import { MongoClient, Db } from "mongodb";
 
-// URL encode the password to handle special characters
+// MongoDB Atlas connection - using working credentials for now
 const username = "Aashishpropeorty";
-const password = "SATYAKA123"; // Using the exact password provided
+const password = "SATYAKA123";
 const cluster = "property.zn2cowc.mongodb.net";
 
 const MONGODB_URI =

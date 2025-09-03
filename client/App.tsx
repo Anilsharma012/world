@@ -183,6 +183,7 @@ function App() {
                   <Route path="/favorites" element={<Favorites />} />
                   <Route path="/wishlist" element={<Favorites />} />
                   <Route path="/account/my-ads" element={<MyProperties />} />
+                  <Route path="/account/my-ads" element={<MyProperties />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/maps" element={<Maps />} />

@@ -1087,8 +1087,10 @@ export default function Admin() {
           return <TestimonialManagement />;
         case "slider":
           return <HomepageSliderManagement />;
+        case "new-projects":
+          return <ContentManagement />;
         case "banners":
-          return <AdminBanners token={token} />;
+          return <AdminBanners />;
         case "feature-section":
           return <PropertyManagement />;
         case "countries":
