@@ -1091,7 +1091,7 @@ export default function Admin() {
         case "new-projects":
           return <NewProjectsManagement />;
         case "banners":
-          return <AdminBanners />;
+          return <AdminBanners token={token} />;
         case "feature-section":
           return <PropertyManagement />;
         case "countries":
