@@ -225,6 +225,21 @@ import {
   initializeBanners,
 } from "./routes/banners";
 
+// New Projects routes
+import {
+  getNewProjects,
+  createNewProject,
+  updateNewProject,
+  deleteNewProject,
+  getNewProjectBanners,
+  createNewProjectBanner,
+  updateNewProjectBanner,
+  deleteNewProjectBanner,
+  getPublicNewProjects,
+  getPublicNewProjectBanners,
+  initializeNewProjects,
+} from "./routes/new-projects";
+
 // Analytics routes
 import {
   trackPropertyView,
