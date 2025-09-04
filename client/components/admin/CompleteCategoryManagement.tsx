@@ -553,7 +553,7 @@ export default function CompleteCategoryManagement() {
                   </TableCell>
                   <TableCell>
                     <div className="space-y-1">
-                      {category.subcategories
+                      {(category.subcategories || [])
                         .slice(0, 3)
                         .map((sub, subIndex) => (
                           <Badge
@@ -561,12 +561,12 @@ export default function CompleteCategoryManagement() {
                             variant="outline"
                             className="mr-1 mb-1"
                           >
-                            {sub.name} ({sub.count})
+                            {sub.name} ({sub.count || 0})
                           </Badge>
                         ))}
-                      {category.subcategories.length > 3 && (
+                      {(category.subcategories?.length || 0) > 3 && (
                         <Badge variant="outline">
-                          +{category.subcategories.length - 3} more
+                          +{(category.subcategories?.length || 0) - 3} more
                         </Badge>
                       )}
                     </div>
