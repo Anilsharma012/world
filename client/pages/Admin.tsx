@@ -1089,7 +1089,7 @@ export default function Admin() {
         case "slider":
           return <HomepageSliderManagement />;
         case "new-projects":
-          return <ContentManagement />;
+          return <NewProjectsManagement />;
         case "banners":
           return <AdminBanners />;
         case "feature-section":
