@@ -2084,6 +2084,26 @@ export function createServer() {
   );
   app.post("/api/banners/init", initializeBanners); // Public initialization
 
+  // New Projects routes
+  // Public routes
+  app.get("/api/new-projects", getPublicNewProjects); // Public endpoint for active projects
+  app.get("/api/new-projects/banners", getPublicNewProjectBanners); // Public banners
+
+  // Admin routes for projects
+  app.get("/api/admin/new-projects", authenticateToken, requireAdmin, getNewProjects);
+  app.post("/api/admin/new-projects", authenticateToken, requireAdmin, createNewProject);
+  app.put("/api/admin/new-projects/:id", authenticateToken, requireAdmin, updateNewProject);
+  app.delete("/api/admin/new-projects/:id", authenticateToken, requireAdmin, deleteNewProject);
+
+  // Admin routes for project banners
+  app.get("/api/admin/new-projects/banners", authenticateToken, requireAdmin, getNewProjectBanners);
+  app.post("/api/admin/new-projects/banners", authenticateToken, requireAdmin, createNewProjectBanner);
+  app.put("/api/admin/new-projects/banners/:id", authenticateToken, requireAdmin, updateNewProjectBanner);
+  app.delete("/api/admin/new-projects/banners/:id", authenticateToken, requireAdmin, deleteNewProjectBanner);
+
+  // Initialization
+  app.post("/api/new-projects/init", initializeNewProjects); // Public initialization
+
   // Health check endpoint for network monitoring
   app.get("/api/health", async (req, res) => {
     let dbStatus = "ok";
