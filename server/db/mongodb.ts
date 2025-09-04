@@ -1,14 +1,14 @@
 import { MongoClient, Db } from "mongodb";
 
-// MongoDB Atlas connection - using working credentials for now
-const username = "Aashishpropeorty";
+// MongoDB Atlas connection - updated credentials
+const username = "satyakachatgpt_db_user";
 const password = "SATYAKA123";
-const cluster = "property.zn2cowc.mongodb.net";
+const cluster = "cluster0.1pgdsl0.mongodb.net";
 
 const MONGODB_URI =
   process.env.MONGODB_URI ||
-  `mongodb+srv://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${cluster}/Use?retryWrites=true&w=majority&appName=Property`;
-const DB_NAME = process.env.DB_NAME || "aashish_property";
+  `mongodb+srv://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${cluster}/?retryWrites=true&w=majority&appName=Property`;
+const DB_NAME = process.env.DB_NAME || "satyakachatgpt_db_user";
 
 let client: MongoClient;
 let db: Db;
