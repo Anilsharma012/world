@@ -638,10 +638,10 @@ export default function CompleteCategoryManagement() {
                             description: category.description,
                             icon: category.icon,
                             iconFile: null,
-                            subcategories: category.subcategories.map(
+                            subcategories: (category.subcategories || []).map(
                               (sub) => ({
-                                name: sub.name,
-                                slug: sub.slug,
+                                name: sub.name || "",
+                                slug: sub.slug || "",
                                 description: sub.description || "",
                               }),
                             ),
