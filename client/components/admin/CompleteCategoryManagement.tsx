@@ -452,7 +452,7 @@ export default function CompleteCategoryManagement() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {categories.reduce((sum, cat) => sum + cat.count, 0)}
+              {categories.reduce((sum, cat) => sum + (cat.count || 0), 0)}
             </div>
             <p className="text-xs text-muted-foreground">
               Across all categories
@@ -467,7 +467,7 @@ export default function CompleteCategoryManagement() {
           <CardContent>
             <div className="text-2xl font-bold">
               {categories.reduce(
-                (sum, cat) => sum + cat.subcategories.length,
+                (sum, cat) => sum + (cat.subcategories?.length || 0),
                 0,
               )}
             </div>
@@ -553,7 +553,7 @@ export default function CompleteCategoryManagement() {
                   </TableCell>
                   <TableCell>
                     <div className="space-y-1">
-                      {category.subcategories
+                      {(category.subcategories || [])
                         .slice(0, 3)
                         .map((sub, subIndex) => (
                           <Badge
@@ -561,18 +561,18 @@ export default function CompleteCategoryManagement() {
                             variant="outline"
                             className="mr-1 mb-1"
                           >
-                            {sub.name} ({sub.count})
+                            {sub.name} ({sub.count || 0})
                           </Badge>
                         ))}
-                      {category.subcategories.length > 3 && (
+                      {(category.subcategories?.length || 0) > 3 && (
                         <Badge variant="outline">
-                          +{category.subcategories.length - 3} more
+                          +{(category.subcategories?.length || 0) - 3} more
                         </Badge>
                       )}
                     </div>
                   </TableCell>
                   <TableCell>
-                    <span className="font-semibold">{category.count}</span>
+                    <span className="font-semibold">{category.count || 0}</span>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center space-x-2">
@@ -597,7 +597,7 @@ export default function CompleteCategoryManagement() {
                   <TableCell>
                     <div className="flex items-center space-x-1">
                       <span className="text-sm font-mono bg-gray-100 px-2 py-1 rounded">
-                        {category.order}
+                        {category.order || 0}
                       </span>
                       <div className="flex flex-col">
                         <Button
@@ -638,10 +638,10 @@ export default function CompleteCategoryManagement() {
                             description: category.description,
                             icon: category.icon,
                             iconFile: null,
-                            subcategories: category.subcategories.map(
+                            subcategories: (category.subcategories || []).map(
                               (sub) => ({
-                                name: sub.name,
-                                slug: sub.slug,
+                                name: sub.name || "",
+                                slug: sub.slug || "",
                                 description: sub.description || "",
                               }),
                             ),
